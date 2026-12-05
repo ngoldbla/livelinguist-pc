@@ -176,6 +176,12 @@ impl Segmenter {
         } else {
             vec![region]
         };
+        // A group of bare punctuation (the dots of a spaced ellipsis whose
+        // sentence already closed) is consumed without becoming a row.
+        let groups = groups
+            .into_iter()
+            .filter(|group| group.iter().any(|token| has_content(token)))
+            .collect::<Vec<_>>();
         let start = self.segment_start_time.unwrap_or(audio_time);
         let segments = groups
             .into_iter()
@@ -219,9 +225,16 @@ impl Segmenter {
 }
 
 fn sentences(region: &[String]) -> Vec<Vec<String>> {
-    let mut groups = Vec::new();
+    let mut groups: Vec<Vec<String>> = Vec::new();
     let mut current = Vec::new();
     for token in region {
+        // ". . ." after a sentence end belongs to that sentence.
+        if current.is_empty() && !has_content(token) {
+            if let Some(last) = groups.last_mut() {
+                last.push(token.clone());
+                continue;
+            }
+        }
         current.push(token.clone());
         if ends_with_terminal_punctuation(token) {
             groups.push(current);
@@ -232,6 +245,11 @@ fn sentences(region: &[String]) -> Vec<Vec<String>> {
         groups.push(current);
     }
     groups
+}
+
+/// False for bare punctuation such as "." or "…".
+fn has_content(token: &str) -> bool {
+    token.chars().any(char::is_alphanumeric)
 }
 
 fn ends_with_terminal_punctuation(token: &str) -> bool {
@@ -359,6 +377,41 @@ mod tests {
         let _ = segmenter.tick(0.8, 2.0);
         let output = segmenter.ingest("deuxième", 3.0, None);
         assert_eq!(output.partial.unwrap().text, "deuxième");
+    }
+
+    /// The ASR writes some ellipses spaced ("cómo. . ."); each lone dot used
+    /// to become a "." row of its own.
+    #[test]
+    fn spaced_ellipsis_stays_with_its_sentence() {
+        let mut segmenter = segmenter();
+        let _ = segmenter.ingest("me doy cuenta cómo. . . Que", 1.1, None);
+        let output = segmenter.ingest("me doy cuenta cómo. . . Que en", 2.2, None);
+        let rows: Vec<_> = output.finalized.iter().map(|s| s.text.as_str()).collect();
+        assert_eq!(rows, ["me doy cuenta cómo. . ."]);
+        assert_eq!(output.partial.unwrap().text, "Que en");
+    }
+
+    #[test]
+    fn dots_after_a_closed_sentence_never_form_a_row() {
+        let mut segmenter = segmenter();
+        let _ = segmenter.ingest("Cuando respiras.", 1.1, None);
+        let first = segmenter.ingest("Cuando respiras. Ya", 2.2, None);
+        assert_eq!(first.finalized[0].text, "Cuando respiras.");
+        // The dots land after their sentence has already closed.
+        let _ = segmenter.ingest("Cuando respiras. . . Ya", 3.3, None);
+        let later = segmenter.ingest("Cuando respiras. . . Ya tener", 4.4, None);
+        let paused = segmenter.tick(2.0, 5.5);
+        let rows: Vec<String> = later
+            .finalized
+            .iter()
+            .chain(paused.finalized.iter())
+            .map(|s| s.text.clone())
+            .collect();
+        assert!(
+            rows.iter().all(|row| row.chars().any(char::is_alphabetic)),
+            "{rows:?}"
+        );
+        assert!(rows.join(" ").ends_with("Ya tener"), "{rows:?}");
     }
 
     #[test]
