@@ -32,7 +32,7 @@ remembered between runs.
 
 **[Download the current Windows build](https://github.com/ngoldbla/livelinguist-pc/releases)**:
 under **Assets**, get `LiveLinguist-<version>-setup.exe` for the installer or the
-portable ZIP. The current candidate is **`v1.0.0-rc.5`**. Open the file and click
+portable ZIP. The current candidate is **`v1.0.0-rc.6`**. Open the file and click
 **Install**; no admin rights are needed.
 
 - **"Windows protected your PC"?** Builds published so far are not code-signed
@@ -144,12 +144,12 @@ On Windows, build the app, installer, and portable ZIP locally:
 
 ```powershell
 pwsh scripts/build-windows.ps1
-pwsh scripts/test-installer.ps1 -Version 1.0.0-rc.5
+pwsh scripts/test-installer.ps1 -Version 1.0.0-rc.6
 ```
 
 ## Status
 
-`1.0.0-rc.5` is the current Windows release candidate. Working end to end:
+`1.0.0-rc.6` is the current Windows release candidate. Working end to end:
 WASAPI loopback and microphone capture with a Windows endpoint picker,
 sherpa-onnx streaming ASR with 560 ms chunks, CPU llama.cpp click-to-simplify,
 the 29 language packs, the console/overlay/expanded windows, first-run model

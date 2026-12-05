@@ -1,19 +1,12 @@
 ## What's new in this build
 
-- **Microphone input.** Choose **Microphone** under Sound and Live Linguist
-  captions speech from your microphone or headset as well as from your
-  computer's audio.
-- **Choose the device.** A **Device** menu under Sound lists your Windows output
-  or input devices, names the current default, and remembers your choice for
-  next time.
-- **No surprise device swaps.** A device you choose explicitly stays chosen. If
-  it is unplugged, the app says so and uses the Windows default for that session
-  instead of failing silently or capturing something else.
-- Audio devices that do not report float samples now work too; the app converts
-  them for the caption pipeline.
-- Everything from the previous candidate remains: the simpler Mac-shaped
-  console, 24px simplified captions, the window controls, all 29 language packs,
-  and click-only simplification.
+- **No more repeated captions.** Long sentences were sometimes shown twice,
+  about 13 seconds apart, when the speech engine added a comma or period to a
+  word that had already been captioned. Each sentence now appears once.
+- Everything from the previous candidate remains: microphone input, the
+  **Device** menu with no surprise device swaps, the simpler Mac-shaped
+  console, 24px simplified captions, all 29 language packs, and click-only
+  simplification.
 
 ## Install on Windows 11
 
