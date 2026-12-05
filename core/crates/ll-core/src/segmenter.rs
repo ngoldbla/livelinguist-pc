@@ -74,13 +74,20 @@ impl Segmenter {
         // utterance: the ASR contract resets its rolling text after a
         // finalization. Re-emitting the same committed hypothesis is not a new
         // utterance and must not duplicate the segment.
+        // The last finalized word may still grow ("fait" -> "fait,", "mal" ->
+        // "mal."): that is the same utterance, not a new one. Treating it as
+        // new re-emitted the whole utterance at the next finalization.
+        let last_finalized = self.finalized_token_count.saturating_sub(1);
         let is_new_utterance = new_tokens != self.tokens
             && (new_tokens.len() < self.finalized_token_count
                 || new_tokens
                     .iter()
                     .take(self.finalized_token_count)
                     .zip(self.tokens.iter())
-                    .any(|(new, old)| new != old));
+                    .enumerate()
+                    .any(|(index, (new, old))| {
+                        new != old && !(index == last_finalized && new.starts_with(old.as_str()))
+                    }));
         if is_new_utterance && !new_tokens.is_empty() {
             self.finalized_token_count = 0;
             self.segment_start_time = None;
@@ -317,6 +324,41 @@ mod tests {
             output.finalized[0].text,
             "il parle sans arrêt et continue encore et toujours plus"
         );
+    }
+
+    /// French TEDx: the cap closed a row on "fait"; the engine then wrote
+    /// "fait," and the whole 47-word utterance was emitted a second time.
+    #[test]
+    fn word_growing_after_the_cap_is_not_a_new_utterance() {
+        let mut segmenter = segmenter();
+        let _ = segmenter.ingest("ce que j'ai", 1.1, None);
+        let capped = segmenter.ingest("ce que j'ai fait", 13.5, None);
+        assert_eq!(capped.finalized[0].text, "ce que j'ai fait");
+        let grown = segmenter.ingest("ce que j'ai fait, je n'ai", 14.0, None);
+        assert!(grown.finalized.is_empty());
+        let segment = segmenter.flush(15.0).expect("segment");
+        assert_eq!(segment.text, "je n'ai");
+    }
+
+    #[test]
+    fn finalized_last_word_growing_does_not_repeat_the_utterance() {
+        let mut segmenter = segmenter();
+        let _ = segmenter.ingest("ils n'avaient jamais eu mal", 1.1, None);
+        let first = segmenter.tick(0.8, 2.0);
+        assert_eq!(first.finalized[0].text, "ils n'avaient jamais eu mal");
+        // The engine adds the period to the already-finalized last word.
+        let output = segmenter.ingest("ils n'avaient jamais eu mal. Et", 3.0, None);
+        assert!(output.finalized.is_empty());
+        assert_eq!(output.partial.unwrap().text, "Et");
+    }
+
+    #[test]
+    fn a_fresh_hypothesis_after_an_endpoint_is_a_new_utterance() {
+        let mut segmenter = segmenter();
+        let _ = segmenter.ingest("première phrase", 1.1, None);
+        let _ = segmenter.tick(0.8, 2.0);
+        let output = segmenter.ingest("deuxième", 3.0, None);
+        assert_eq!(output.partial.unwrap().text, "deuxième");
     }
 
     #[test]
