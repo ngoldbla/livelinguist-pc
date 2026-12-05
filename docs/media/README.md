@@ -10,11 +10,13 @@ Both contain only the public fixture clip's captions and audio. The clip is
 [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Wie_Fasten_den_Stoffwechsel_ver%C3%A4ndert_(CC_BY_4.0).webm).
 No microphone input, system audio, or local transcript is included.
 
-Regenerate with the T42 harness:
+Regenerate with the T42 harness, which now lives in the private
+[`ngoldbla/livelinguist-testing`](https://github.com/ngoldbla/livelinguist-testing)
+repo (`runners/pc-latency/`). Run from a checkout of that repo:
 
 ```powershell
-bun autoresearch\benchmark.ts `
-  --fixture autoresearch\fixtures\german-fastening.json `
+bun runners\pc-latency\benchmark.ts `
+  --fixture runners\pc-latency\fixtures\german-fastening.json `
   --source-ui --mode live --seconds 60 --start-seconds 3 `
   --click-every-n 2 `
   --record target\autoresearch\readme-60s\german-60s.mp4 `

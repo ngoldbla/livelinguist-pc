@@ -135,9 +135,6 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.4.5
-      - name: Caption alignment tests
-        working-directory: .
-        run: bun test autoresearch/align.test.ts
       - run: bun install --frozen-lockfile
       - run: bun run typecheck
       - run: bun test
@@ -155,9 +152,6 @@ jobs:
         with:
           bun-version: 1.4.5
       # .gitattributes normalizes the checkout to LF, which Biome requires.
-      - name: Caption alignment tests
-        working-directory: .
-        run: bun test autoresearch/align.test.ts
       - run: bun install --frozen-lockfile
       - run: bun run typecheck
       - run: bun test

@@ -1,5 +1,9 @@
 # Windows caption-latency autoresearch plan
 
+> **Moved (2026-12-05):** the harness this plan describes (`autoresearch/`) now
+> lives in [`ngoldbla/livelinguist-testing/runners/pc-latency`](https://github.com/ngoldbla/livelinguist-testing/tree/main/runners/pc-latency).
+> Paths below are as they were when the plan was written.
+
 - Date: 2026-11-24
 - Status: active
 - Decision: `docs/decisions/0024.md` (D-061)
