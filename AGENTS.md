@@ -76,6 +76,12 @@ bun run start            # real window; requires DISPLAY or WAYLAND_DISPLAY
 bun run screenshots      # X11 real-window capture on Linux dev
 ```
 
+Segmentation, ASR and caption-latency evaluation (replays over the scoring
+set, the scorer, baselines, past runs and the Windows caption-latency
+benchmark, formerly `autoresearch/`) live in the private
+[`ngoldbla/livelinguist-testing`](https://github.com/ngoldbla/livelinguist-testing)
+repo, shared with the Mac and Android apps. It drives this repo's `ll-eval`.
+
 Bridge:
 
 ```bash
