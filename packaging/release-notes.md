@@ -1,12 +1,12 @@
 ## What's new in this build
 
-- **No more repeated captions.** Long sentences were sometimes shown twice,
-  about 13 seconds apart, when the speech engine added a comma or period to a
-  word that had already been captioned. Each sentence now appears once.
-- Everything from the previous candidate remains: microphone input, the
-  **Device** menu with no surprise device swaps, the simpler Mac-shaped
-  console, 24px simplified captions, all 29 language packs, and click-only
-  simplification.
+- **Ellipses stay with their sentence.** If the speech engine writes a spaced
+  ellipsis (". . ."), the dots now stay at the end of their sentence instead of
+  showing up as caption rows of their own.
+- Everything from the previous candidate remains: each sentence shown once,
+  microphone input, the **Device** menu with no surprise device swaps, the
+  simpler Mac-shaped console, 24px simplified captions, all 29 language packs,
+  and click-only simplification.
 
 ## Install on Windows 11
 
