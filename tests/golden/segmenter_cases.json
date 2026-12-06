@@ -104,6 +104,25 @@
         "il parle sans arrêt et continue encore et toujours plus"
       ],
       "expected_partial": null
+    },
+    {
+      "name": "spaced_ellipsis_stays_with_its_sentence",
+      "steps": [
+        {
+          "kind": "ingest",
+          "text": "me doy cuenta cómo. . . Que",
+          "time": 1.1
+        },
+        {
+          "kind": "ingest",
+          "text": "me doy cuenta cómo. . . Que en",
+          "time": 2.2
+        }
+      ],
+      "expected_finalized": [
+        "me doy cuenta cómo. . ."
+      ],
+      "expected_partial": "Que en"
     }
   ]
 }
