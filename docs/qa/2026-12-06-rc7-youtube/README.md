@@ -4,6 +4,16 @@ Real end-to-end check of the published `v1.0.0-rc.7` Windows build on the owner
 PC, with audio played from YouTube in Microsoft Edge and captured through WASAPI
 loopback. This is a validation record, not a new release.
 
+## Confirmation
+
+**Confirmed: the `v1.0.0-rc.7` Windows build works on Windows 11 x64.** The
+published installer matched its published SHA-256, installed over the previous
+build, registered as `1.0.0-rc.7`, passed `--self-test`, and completed a real
+YouTube session (system audio -> live captions -> click-to-simplify) including
+overlay, expanded transcript, summary, and export. Three content-free latency
+runs report `valid: true`. See *What was exercised* and *Results* for the exact
+scope and the items not claimed by this run.
+
 ## Build and install
 
 | Field | Value |

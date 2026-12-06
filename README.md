@@ -155,6 +155,13 @@ sherpa-onnx streaming ASR with 560 ms chunks, CPU llama.cpp click-to-simplify,
 the 29 language packs, the console/overlay/expanded windows, first-run model
 download, NSIS installer and portable ZIP, and the tag-driven release workflow.
 
+**Confirmed on Windows (2026-12-06):** the published `v1.0.0-rc.7` installer
+was hash-checked, installed, and run on the owner PC (Windows 11 Pro x64). It
+passed `--self-test` and a real YouTube session end to end: system audio,
+live captions, click-to-simplify, overlay, expanded transcript, summary, and
+export. Evidence and examples:
+[`docs/qa/2026-12-06-rc7-youtube/`](docs/qa/2026-12-06-rc7-youtube/).
+
 The device list, microphone start/stop, and a selected non-default output are
 verified on the reference host
 (`docs/qa/2026-11-25-microphone-device-selection.md`). Spoken microphone

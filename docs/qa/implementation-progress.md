@@ -4,6 +4,27 @@ Execution plan: `docs/plans/2026-11-23-windows-v1-plan.md` (stages S1–S9).
 Scope: `docs/plans/2026-11-22-v1-scope.md`. Docs map: `docs/README.md`.
 This file is the live status board. Each merged PR is a validated stage.
 
+## Windows rc.7 confirmation (2026-12-06)
+
+**Confirmed:** the published `v1.0.0-rc.7` Windows build works on the owner PC
+(Windows 11 Pro 10.0.26300, Ryzen 9 3900X, RTX 5060 Ti). The setup.exe matched
+`SHA256SUMS.txt`, installed over the previous build, registered as
+`1.0.0-rc.7`, passed `--self-test` (`gpuix ok, core ok`), and ran a real
+YouTube session end to end: system audio through WASAPI loopback, live
+captions, click-to-simplify, caption overlay, expanded transcript, session
+summary, and plain-text export. Content-free latency runs against the NASA
+clip (audio sourced from YouTube) and the German fixture both report
+`valid: true`.
+
+**Not claimed by this run:** clean-profile install/uninstall, portable ZIP,
+spoken microphone WER, 30-minute soak, Narrator/keyboard-only pass, and
+multi-monitor/high-DPI. One real host finding: a muted or 0% Windows output
+endpoint gives WASAPI loopback silence and therefore no captions; the app
+otherwise used the default endpoint correctly.
+
+Evidence: `docs/qa/2026-12-06-rc7-youtube/` (README, live screenshots, 60 s
+MP4, benchmark JSON).
+
 ## Stage board
 
 | Stage | Scope | PR | Status | Evidence |
@@ -29,8 +50,8 @@ This file is the live status board. Each merged PR is a validated stage.
 |---|---|---|
 | M0 | Windows-first feasibility spikes | S-0/S-2/S-5L/S-6L done; DXGI/CUDA probe finds an RTX 5060 Ti (CPU-only for 1.0); S-3A real models and S-5W loopback are next |
 | M1 | Headless parity | `ll-core` + `ll-eval` implemented and tested on Linux; Windows CI job defined |
-| M2 | Windows desktop app | UI implemented; single-screen overlay + a11y counts pass; Windows portfolio captured; loopback/ASR/LLM integration is the remaining path |
-| M3 | Windows packaging/release | NSIS + portable ZIP config + release workflow; clean-install test pending |
+| M2 | Windows desktop app | UI implemented; single-screen overlay + a11y counts pass; Windows portfolio captured; loopback -> ASR -> click-to-simplify confirmed end to end on `rc.7` (2026-12-06); the human Narrator/keyboard pass remains |
+| M3 | Windows packaging/release | NSIS + portable ZIP config + release workflow; `rc.7` install/upgrade, self-test, and run confirmed on Windows; clean-profile install/uninstall and portable ZIP still unverified |
 | M4 | macOS | out of scope (separate decision) |
 
 ## Spike ledger
@@ -83,19 +104,6 @@ decision entry and an ADR update. **For 1.0, D-055/D-056 and
 | S9 | Release candidate → `v1.0.0` | `release-v1.0.0` | needs S8 + owner go-ahead |
 
 ## Next run
-
-**2026-12-06 `v1.0.0-rc.7` validated on the owner PC with YouTube audio:** the
-published installer (SHA-256 verified) installed silently as `1.0.0-rc.7` and
-passed `--self-test` (`gpuix ok, core ok`). Edge played YouTube through the
-default LG HDR WFHD endpoint and the app captioned it live; click-to-simplify,
-overlay, expanded transcript, summary and plain-text export all worked in one
-session. A 60 s content-free run against the same public-domain NASA clip
-downloaded from YouTube was `valid: true` (partial p50/p95 1641/5661 ms,
-coverage 83.3%; 3/3 clicks simplified, p95 2733 ms); the German fixture was
-also valid (partial 2120/6253 ms, coverage 88.9%; final 5924/11354 ms,
-coverage 83.3%). One host finding: a muted/0% Windows output endpoint yields
-silence to WASAPI loopback and therefore no captions. Evidence and examples:
-`docs/qa/2026-12-06-rc7-youtube/` (screenshots, 60 s MP4, benchmark JSON).
 
 **2026-11-25 UI clarity pass (branch `stage-ui-clarity`, merged in #44,
 released as `v1.0.0-rc.4`):** the shipped UI was

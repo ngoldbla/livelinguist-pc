@@ -1,8 +1,11 @@
 # Packaging evidence (M3)
 
-- Date: 2026-11-21
-- Status: **configured, not Windows-validated.** The Linux dev host cannot run
-  NSIS, cargo-packager's Windows target, or a clean Windows install.
+- Date: 2026-11-21, updated 2026-12-06
+- Status: **partially Windows-validated.** `v1.0.0-rc.7` installs over the
+  previous build, self-tests, launches, and completed a real system-audio
+  session on the owner PC (see below). Clean-profile install/uninstall,
+  portable ZIP, microphone, 30-minute soak, and the overlay/DPI matrix items
+  are still open.
 
 ## Artifacts configured
 
@@ -37,3 +40,22 @@ bash -n scripts/package-portable.sh                       # pass
 
 These are **not claimed** on Linux. Run `scripts/build-windows.ps1` on the
 dual-boot Windows side, then record the results here.
+
+## Windows acceptance progress (`v1.0.0-rc.7`, 2026-12-06)
+
+Confirmed on the owner PC (Windows 11 Pro 10.0.26300, Ryzen 9 3900X, RTX 5060
+Ti, one 2560x1080 display):
+
+- Setup.exe SHA-256 matches `SHA256SUMS.txt`; silent install over the previous
+  build; Installed apps reports `1.0.0-rc.7`.
+- Installed `livelinguist.exe` self-test returns `gpuix ok, core ok`.
+- Real YouTube playback captured through WASAPI loopback: live captions,
+  click-to-simplify, overlay, expanded transcript, summary, and export.
+- No admin rights used; models were reused from
+  `%LOCALAPPDATA%\LiveLinguist\models`.
+
+Still open from the list above: clean-profile install and uninstall (this run
+was an upgrade), portable ZIP execution, microphone permission and spoken
+WER, the 30-minute soak, and the overlay/focus/DPI matrix on this build.
+
+Evidence: `docs/qa/2026-12-06-rc7-youtube/`.
