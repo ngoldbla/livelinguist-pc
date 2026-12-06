@@ -24,3 +24,12 @@ bun runners\pc-latency\benchmark.ts `
 ```
 
 Method and measured numbers: `docs/qa/2026-11-25-german-live-baseline.md`.
+
+## Validation media
+
+`docs/qa/2026-12-06-rc7-youtube/` holds the `v1.0.0-rc.7` YouTube validation:
+live console/overlay/expanded/summary screenshots and `rc7-youtube-60s.mp4`
+(public-domain NASA clip played from YouTube, 60 s, aligned audio). It also
+records the finding that a muted or 0% Windows output endpoint gives WASAPI
+loopback silence and therefore no captions.
+

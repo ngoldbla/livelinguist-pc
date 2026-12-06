@@ -84,6 +84,19 @@ decision entry and an ADR update. **For 1.0, D-055/D-056 and
 
 ## Next run
 
+**2026-12-06 `v1.0.0-rc.7` validated on the owner PC with YouTube audio:** the
+published installer (SHA-256 verified) installed silently as `1.0.0-rc.7` and
+passed `--self-test` (`gpuix ok, core ok`). Edge played YouTube through the
+default LG HDR WFHD endpoint and the app captioned it live; click-to-simplify,
+overlay, expanded transcript, summary and plain-text export all worked in one
+session. A 60 s content-free run against the same public-domain NASA clip
+downloaded from YouTube was `valid: true` (partial p50/p95 1641/5661 ms,
+coverage 83.3%; 3/3 clicks simplified, p95 2733 ms); the German fixture was
+also valid (partial 2120/6253 ms, coverage 88.9%; final 5924/11354 ms,
+coverage 83.3%). One host finding: a muted/0% Windows output endpoint yields
+silence to WASAPI loopback and therefore no captions. Evidence and examples:
+`docs/qa/2026-12-06-rc7-youtube/` (screenshots, 60 s MP4, benchmark JSON).
+
 **2026-11-25 UI clarity pass (branch `stage-ui-clarity`, merged in #44,
 released as `v1.0.0-rc.4`):** the shipped UI was
 reviewed with the impeccable design skill (20/40, Acceptable) and rebuilt on the

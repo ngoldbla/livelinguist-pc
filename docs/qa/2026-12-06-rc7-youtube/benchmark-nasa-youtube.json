@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "fixtureId": "youtube-nasa-elena-serova",
+  "app": {
+    "path": "C:\\Users\\dylan\\AppData\\Local\\Programs\\LiveLinguist\\livelinguist.exe",
+    "sha256": "0e305a3c868adf97b361196a3ba85e7a61803c322618dca8f1c3acdcb64c8592"
+  },
+  "commit": "installed-release",
+  "config": {
+    "mode": "live",
+    "startSeconds": 0,
+    "seconds": 60,
+    "asrChunkMs": null,
+    "asrThreads": null,
+    "asrRule1Ms": null,
+    "asrRule2Ms": null,
+    "asrRule3Ms": null,
+    "pollMs": 20,
+    "clickEveryN": 2
+  },
+  "trials": [
+    {
+      "trial": 1,
+      "valid": true,
+      "alignment": {
+        "cueCount": 12,
+        "partialMatched": 10,
+        "finalMatched": 7,
+        "partialCoverage": 0.8333333333333334,
+        "finalCoverage": 0.5833333333333334,
+        "partialP50Ms": 1640.5668636363625,
+        "partialP95Ms": 5661.074715789473,
+        "finalP50Ms": 6353.791290322581,
+        "finalP95Ms": 13713.605652173914,
+        "firstPartialMediaMs": 3475.0449893617024,
+        "firstFinalMediaMs": 15783.605652173914,
+        "meanPartialScore": 0.9678571428571429,
+        "meanFinalScore": 0.8729853479853479
+      },
+      "media": {
+        "tickCount": 614,
+        "startWallMs": 1796577421395,
+        "stopWallMs": 1796577481573,
+        "stopMediaMs": 60035.053,
+        "pollQuantumP95Ms": 32,
+        "error": null
+      },
+      "clickSeries": {
+        "requested": 3,
+        "clicked": 3,
+        "simplified": 3,
+        "failed": 0,
+        "maxGapMs": 2809,
+        "p50Ms": 2423,
+        "p95Ms": 2733,
+        "events": [
+          {
+            "index": 0,
+            "mediaMs": 16440.879863636364,
+            "latencyMs": 2733,
+            "ok": true
+          },
+          {
+            "index": 2,
+            "mediaMs": 34947.46725806451,
+            "latencyMs": 2423,
+            "ok": true
+          },
+          {
+            "index": 4,
+            "mediaMs": 55061.824642201835,
+            "latencyMs": 1219,
+            "ok": true
+          }
+        ]
+      },
+      "recording": {
+        "file": "C:\\Users\\dylan\\livelinguist-testing\\target\\autoresearch\\rc7-youtube\\rc7-youtube-60s.mp4",
+        "seconds": 60,
+        "width": 976,
+        "height": 668,
+        "fps": 20,
+        "trimMs": 945,
+        "mediaStartWallMs": 1796577421395,
+        "firstFrameWallMs": 1796577420450,
+        "audioSource": "fixture track (what playback heard)"
+      }
+    }
+  ],
+  "contentFree": true
+}

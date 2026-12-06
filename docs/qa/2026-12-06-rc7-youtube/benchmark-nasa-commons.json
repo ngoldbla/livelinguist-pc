@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "fixtureId": "nasa-elena-serova",
+  "app": {
+    "path": "C:\\Users\\dylan\\AppData\\Local\\Programs\\LiveLinguist\\livelinguist.exe",
+    "sha256": "0e305a3c868adf97b361196a3ba85e7a61803c322618dca8f1c3acdcb64c8592"
+  },
+  "commit": "installed-release",
+  "config": {
+    "mode": "live",
+    "startSeconds": 0,
+    "seconds": 60,
+    "asrChunkMs": null,
+    "asrThreads": null,
+    "asrRule1Ms": null,
+    "asrRule2Ms": null,
+    "asrRule3Ms": null,
+    "pollMs": 20,
+    "clickEveryN": 2
+  },
+  "trials": [
+    {
+      "trial": 1,
+      "valid": true,
+      "alignment": {
+        "cueCount": 12,
+        "partialMatched": 12,
+        "finalMatched": 8,
+        "partialCoverage": 1,
+        "finalCoverage": 0.6666666666666666,
+        "partialP50Ms": 1639.787599999996,
+        "partialP95Ms": 6832.4640430107465,
+        "finalP50Ms": 5378.023513761469,
+        "finalP95Ms": 13728.52685321101,
+        "firstPartialMediaMs": 3450.3380642201832,
+        "firstFinalMediaMs": 15798.52685321101,
+        "meanPartialScore": 0.9705128205128206,
+        "meanFinalScore": 0.9138621794871794
+      },
+      "media": {
+        "tickCount": 612,
+        "startWallMs": 1796576844602,
+        "stopWallMs": 1796576904779,
+        "stopMediaMs": 60023.418,
+        "pollQuantumP95Ms": 32,
+        "error": null
+      },
+      "clickSeries": {
+        "requested": 4,
+        "clicked": 4,
+        "simplified": 3,
+        "failed": 0,
+        "maxGapMs": 1176,
+        "p50Ms": 1423,
+        "p95Ms": 3034,
+        "events": [
+          {
+            "index": 0,
+            "mediaMs": 16448.07747706422,
+            "latencyMs": 3034,
+            "ok": true
+          },
+          {
+            "index": 2,
+            "mediaMs": 25935.448,
+            "latencyMs": 1231,
+            "ok": true
+          },
+          {
+            "index": 4,
+            "mediaMs": 51694.52731521739,
+            "latencyMs": null,
+            "ok": true
+          },
+          {
+            "index": 6,
+            "mediaMs": 57828.51505263158,
+            "latencyMs": 1423,
+            "ok": true
+          }
+        ]
+      },
+      "recording": {
+        "file": "C:\\Users\\dylan\\livelinguist-testing\\target\\autoresearch\\rc7-nasa\\rc7-nasa-60s.mp4",
+        "seconds": 60,
+        "width": 976,
+        "height": 668,
+        "fps": 20,
+        "trimMs": 832,
+        "mediaStartWallMs": 1796576844602,
+        "firstFrameWallMs": 1796576843770,
+        "audioSource": "fixture track (what playback heard)"
+      }
+    }
+  ],
+  "contentFree": true
+}

@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "fixtureId": "terra-x-fasting-de",
+  "app": {
+    "path": "C:\\Users\\dylan\\AppData\\Local\\Programs\\LiveLinguist\\livelinguist.exe",
+    "sha256": "0e305a3c868adf97b361196a3ba85e7a61803c322618dca8f1c3acdcb64c8592"
+  },
+  "commit": "installed-release",
+  "config": {
+    "mode": "live",
+    "startSeconds": 3,
+    "seconds": 60,
+    "asrChunkMs": null,
+    "asrThreads": null,
+    "asrRule1Ms": null,
+    "asrRule2Ms": null,
+    "asrRule3Ms": null,
+    "pollMs": 20,
+    "clickEveryN": 2
+  },
+  "trials": [
+    {
+      "trial": 1,
+      "valid": true,
+      "alignment": {
+        "cueCount": 18,
+        "partialMatched": 16,
+        "finalMatched": 15,
+        "partialCoverage": 0.8888888888888888,
+        "finalCoverage": 0.8333333333333334,
+        "partialP50Ms": 2120.193925233645,
+        "partialP95Ms": 6252.771036363636,
+        "finalP50Ms": 5923.890586956521,
+        "finalP95Ms": 11354.193925233645,
+        "firstPartialMediaMs": 4686.761155555556,
+        "firstFinalMediaMs": 13626.656807339448,
+        "meanPartialScore": 0.9947916666666666,
+        "meanFinalScore": 0.9610822510822511
+      },
+      "media": {
+        "tickCount": 615,
+        "startWallMs": 1796577564585,
+        "stopWallMs": 1796577624841,
+        "stopMediaMs": 63021.838,
+        "pollQuantumP95Ms": 33,
+        "error": null
+      },
+      "clickSeries": {
+        "requested": 6,
+        "clicked": 6,
+        "simplified": 4,
+        "failed": 0,
+        "maxGapMs": 1143,
+        "p50Ms": 1825,
+        "p95Ms": 2745,
+        "events": [
+          {
+            "index": 0,
+            "mediaMs": 14291.85738888889,
+            "latencyMs": 2745,
+            "ok": true
+          },
+          {
+            "index": 2,
+            "mediaMs": 24383.589402061858,
+            "latencyMs": 2134,
+            "ok": true
+          },
+          {
+            "index": 4,
+            "mediaMs": 32766.11462385321,
+            "latencyMs": 1803,
+            "ok": true
+          },
+          {
+            "index": 6,
+            "mediaMs": 37789.86793518518,
+            "latencyMs": null,
+            "ok": true
+          },
+          {
+            "index": 8,
+            "mediaMs": 51299.848967741935,
+            "latencyMs": 1825,
+            "ok": true
+          },
+          {
+            "index": 10,
+            "mediaMs": 63021.838,
+            "latencyMs": null,
+            "ok": true
+          }
+        ]
+      },
+      "recording": {
+        "file": "C:\\Users\\dylan\\livelinguist-testing\\target\\autoresearch\\rc7-german\\rc7-german-60s.mp4",
+        "seconds": 60,
+        "width": 976,
+        "height": 668,
+        "fps": 20,
+        "trimMs": 858,
+        "mediaStartWallMs": 1796577564585,
+        "firstFrameWallMs": 1796577563727,
+        "audioSource": "fixture track (what playback heard)"
+      }
+    }
+  ],
+  "contentFree": true
+}
