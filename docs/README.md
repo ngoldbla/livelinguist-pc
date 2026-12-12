@@ -38,6 +38,7 @@ Current evidence (Windows host):
 | [`qa/2026-11-21-event-delivery.md`](qa/2026-11-21-event-delivery.md) | S-2 bridge event delivery |
 | [`qa/2026-11-21-version-verification.md`](qa/2026-11-21-version-verification.md) | Dependency pins (add new pins here) |
 | [`qa/2026-11-25-microphone-device-selection.md`](qa/2026-11-25-microphone-device-selection.md) | Microphone capture + Windows endpoint picker (ADR 0028) |
+| [`qa/2026-12-12-context-a-probe.md`](qa/2026-12-12-context-a-probe.md) | One previous sentence in the rewriter prompt: rejected, it copies the prior sentence and leaks names/numbers |
 | [`qa/skills-lock.md`](qa/skills-lock.md) | Pinned third-party agent skills |
 
 Baseline evidence from the Linux dev phase (still true, partially superseded by
