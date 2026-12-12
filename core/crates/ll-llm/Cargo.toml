@@ -26,3 +26,7 @@ llama = ["dep:llama-cpp-2"]
 [[example]]
 name = "llama_probe"
 required-features = ["llama"]
+
+[[example]]
+name = "context_probe"
+required-features = ["llama"]

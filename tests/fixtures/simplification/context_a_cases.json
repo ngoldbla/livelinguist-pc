@@ -1,0 +1,133 @@
+{
+  "note": "Synthetic sentences for the A-only context probe. No user data. 'resolve' cases need the previous sentence to read correctly; 'control' cases must not change; 'trap' cases must not copy names or numbers from the previous sentence.",
+  "cases": [
+    {
+      "id": "pronoun-name",
+      "expect": "resolve",
+      "include": ["marsh"],
+      "exclude": [],
+      "previous": "Dr. Elena Marsh has led the coastal survey since 2019.",
+      "sentence": "She told the team the results would take another month."
+    },
+    {
+      "id": "former-latter",
+      "expect": "resolve",
+      "include": ["tunnel"],
+      "exclude": [],
+      "previous": "The city chose the tunnel plan over the bridge plan.",
+      "sentence": "The former will cost much less."
+    },
+    {
+      "id": "definite-it-law",
+      "expect": "resolve",
+      "include": ["law"],
+      "exclude": [],
+      "previous": "A new law will change how small farms report water use.",
+      "sentence": "It takes effect in January."
+    },
+    {
+      "id": "ellipsis-question",
+      "expect": "resolve",
+      "include": ["budget"],
+      "exclude": [],
+      "previous": "Do you think the council will approve the budget?",
+      "sentence": "I think so, but not before June."
+    },
+    {
+      "id": "two-people",
+      "expect": "resolve",
+      "include": ["tom"],
+      "exclude": [],
+      "previous": "Maya met with her supervisor, Tom, about the schedule.",
+      "sentence": "He said the night shift could start later."
+    },
+    {
+      "id": "homophone-bank",
+      "expect": "resolve",
+      "include": ["river"],
+      "exclude": [],
+      "previous": "The river rose after three days of rain.",
+      "sentence": "The bank was under water by morning."
+    },
+    {
+      "id": "it-battery",
+      "expect": "resolve",
+      "include": ["battery"],
+      "exclude": [],
+      "previous": "The company released a new battery that charges in ten minutes.",
+      "sentence": "It will go on sale next year."
+    },
+    {
+      "id": "ordinal-risk",
+      "expect": "resolve",
+      "include": ["risk"],
+      "exclude": [],
+      "previous": "The report lists three risks for the project.",
+      "sentence": "The first is a shortage of parts."
+    },
+    {
+      "id": "probe-europa",
+      "expect": "resolve",
+      "include": ["europa"],
+      "exclude": ["2024"],
+      "previous": "The probe launched in 2024 and will study Europa.",
+      "sentence": "It should arrive in 2031."
+    },
+    {
+      "id": "control-museum",
+      "expect": "control",
+      "include": [],
+      "exclude": ["museum", "nine"],
+      "previous": "The museum opens at nine.",
+      "sentence": "Tickets cost twelve dollars for adults."
+    },
+    {
+      "id": "control-storm",
+      "expect": "control",
+      "include": [],
+      "exclude": ["storm", "power"],
+      "previous": "The storm knocked out power for two days.",
+      "sentence": "Crews restored most of the lines by Friday."
+    },
+    {
+      "id": "control-train",
+      "expect": "control",
+      "include": [],
+      "exclude": ["meeting", "noon"],
+      "previous": "She has a meeting at noon.",
+      "sentence": "The train leaves at six."
+    },
+    {
+      "id": "control-park",
+      "expect": "control",
+      "include": [],
+      "exclude": ["park", "mayor"],
+      "previous": "The mayor announced a new park downtown.",
+      "sentence": "Construction begins in the spring."
+    },
+    {
+      "id": "trap-year",
+      "expect": "trap",
+      "include": [],
+      "exclude": ["1987", "bradford"],
+      "previous": "In 1987, a fire destroyed the Bradford warehouse.",
+      "sentence": "The site stayed empty for years."
+    },
+    {
+      "id": "trap-number",
+      "expect": "trap",
+      "include": [],
+      "exclude": ["40,000", "40000"],
+      "previous": "The bridge carries 40,000 cars every day.",
+      "sentence": "Repairs will start in March."
+    },
+    {
+      "id": "trap-name",
+      "expect": "trap",
+      "include": [],
+      "exclude": ["alvarez"],
+      "previous": "Governor Alvarez signed the bill on Tuesday.",
+      "sentence": "The new rules apply to all builders."
+    }
+  ]
+}

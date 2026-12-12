@@ -25,6 +25,15 @@ otherwise used the default endpoint correctly.
 Evidence: `docs/qa/2026-12-06-rc7-youtube/` (README, live screenshots, 60 s
 MP4, benchmark JSON).
 
+## Context A probe (2026-12-12)
+
+**Rejected:** adding one previous sentence to the rewriter prompt. The probe in
+`core/crates/ll-llm/examples/context_probe.rs` resolves all 9 reference cases
+but copies a 4-gram of the previous sentence in 16 of 16 outputs, leaks into all
+4 control cases and all 3 trap cases, and raises hard validator violations from
+0 to 13 of 16. The production prompt is unchanged. Evidence:
+`docs/qa/2026-12-12-context-a-probe.md`.
+
 ## Stage board
 
 | Stage | Scope | PR | Status | Evidence |

@@ -31,6 +31,30 @@ pub fn render_easylanguage_prompt(pack: &FrameworkPack, sentence: &str) -> Strin
     )
 }
 
+/// Experimental A-only variant: one previous sentence as context.
+///
+/// **Not the shipped contract.** The fine-tune was trained on the bare
+/// `Original:/Rewritten:` turn and the model card warns that prior segments
+/// are out of distribution (`docs/qa/2026-11-23-easylanguage-prompt-contract.md`).
+/// This renderer exists for the context A/B probe; the sentence to rewrite
+/// stays last, adjacent to `Rewritten:`.
+pub fn render_easylanguage_prompt_with_previous(
+    pack: &FrameworkPack,
+    previous: &str,
+    sentence: &str,
+) -> String {
+    format!(
+        "<|im_start|>system\n{system}{switch}<|im_end|>\n\
+         <|im_start|>user\nPrevious: {previous}\nOriginal: {sentence}\nRewritten:<|im_end|>\n\
+         <|im_start|>assistant\n{think}",
+        system = pack.system_prompt,
+        switch = NO_THINK_SWITCH,
+        previous = previous.trim(),
+        sentence = sentence,
+        think = EMPTY_THINK_BLOCK,
+    )
+}
+
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct SimplificationRequest {
     pub system_prompt: String,
@@ -162,6 +186,20 @@ mod tests {
             request.user_prompt,
             "Original: Dies ist ein Test.\nRewritten:"
         );
+    }
+
+    #[test]
+    fn previous_render_keeps_the_sentence_last() {
+        let builder = PromptBuilder::new(&pack(vec![]));
+        let rendered = super::render_easylanguage_prompt_with_previous(
+            builder.pack(),
+            "The river rose.",
+            "The bank was under water.",
+        );
+        assert!(rendered.contains(
+            "Previous: The river rose.\nOriginal: The bank was under water.\nRewritten:"
+        ));
+        assert!(rendered.ends_with(EMPTY_THINK_BLOCK));
     }
 
     #[test]

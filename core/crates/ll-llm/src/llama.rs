@@ -11,7 +11,9 @@
 use ll_core::decoding::strip_think_block;
 use ll_core::engine::{BackendError, SimplifierBackend};
 use ll_core::pack::FrameworkPack;
-use ll_core::prompt::{render_easylanguage_prompt, SimplificationRequest};
+use ll_core::prompt::{
+    render_easylanguage_prompt, render_easylanguage_prompt_with_previous, SimplificationRequest,
+};
 use llama_cpp_2::context::params::LlamaContextParams;
 use llama_cpp_2::llama_backend::LlamaBackend as LlamaRuntime;
 use llama_cpp_2::llama_batch::LlamaBatch;
@@ -204,6 +206,22 @@ impl LlamaBackend {
         sentence: &str,
     ) -> Result<String, BackendError> {
         let prompt = render_easylanguage_prompt(pack, sentence);
+        let sentence_tokens = self.tokenize_len(sentence);
+        let max_new = MAX_NEW_TOKENS.min(3 * sentence_tokens + 32);
+        let raw = self.generate(&prompt, max_new)?;
+        Ok(strip_think_block(&raw).trim().to_string())
+    }
+
+    /// **Experimental (context probe only):** the same generation with one
+    /// previous sentence as context. Not the shipped contract; see
+    /// [`render_easylanguage_prompt_with_previous`].
+    pub fn simplify_sentence_with_previous(
+        &mut self,
+        pack: &FrameworkPack,
+        previous: &str,
+        sentence: &str,
+    ) -> Result<String, BackendError> {
+        let prompt = render_easylanguage_prompt_with_previous(pack, previous, sentence);
         let sentence_tokens = self.tokenize_len(sentence);
         let max_new = MAX_NEW_TOKENS.min(3 * sentence_tokens + 32);
         let raw = self.generate(&prompt, max_new)?;
